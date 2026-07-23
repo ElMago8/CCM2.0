@@ -19,11 +19,10 @@ export type IrrigationSystem =
   | "mixto";
 
 export type LightingType =
+  | "lec"
   | "led"
-  | "hps"
-  | "cmh"
-  | "mixta"
-  | "otra";
+  | "sodio"
+  | "otro";
 
 export type SensorType =
   | "temperatura"

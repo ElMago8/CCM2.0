@@ -243,11 +243,10 @@ function GrowRoomDetailPage() {
                 >
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="lec">LEC</SelectItem>
                     <SelectItem value="led">LED</SelectItem>
-                    <SelectItem value="hps">HPS</SelectItem>
-                    <SelectItem value="cmh">CMH</SelectItem>
-                    <SelectItem value="mixta">Mixta</SelectItem>
-                    <SelectItem value="otra">Otra</SelectItem>
+                    <SelectItem value="sodio">SODIO</SelectItem>
+                    <SelectItem value="otro">OTRO</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

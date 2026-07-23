@@ -706,7 +706,7 @@ function TabProductos({
                   <Input
                     type="number"
                     min="0"
-                    step="0.001"
+                    step="1"
                     placeholder="0"
                     value={form.cantidad}
                     onChange={(e) => setForm((f) => ({ ...f, cantidad: e.target.value }))}
