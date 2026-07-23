@@ -438,7 +438,7 @@ function GrowBedDetailPage() {
             <CardTitle>Capacidad disponible</CardTitle>
             <CardDescription>Capacidad maxima de macetas/plantas y ocupacion real.</CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-3 gap-3">
+          <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="rounded-md border p-3">
               <p className="text-xs text-muted-foreground">Maximo</p>
               <p className="font-mono text-2xl font-semibold">{occupancy?.maxPlants ?? Math.min(bed.maxPlants, 100)}</p>

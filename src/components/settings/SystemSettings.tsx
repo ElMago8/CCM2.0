@@ -35,7 +35,7 @@ export function SystemSettings() {
         <CardContent className="space-y-4">
           {isDemo ? (
             <>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="rounded-lg border border-border p-3 text-center">
                   <p className="text-2xl font-semibold text-foreground">{items}</p>
                   <p className="text-xs text-muted-foreground">Items</p>

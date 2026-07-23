@@ -457,7 +457,7 @@ function FacturacionPage() {
       </div>
 
       <div className="rounded-xl border border-border bg-card p-3 shadow-xs">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5">
           <SummaryCard
             title="Comprobantes del mes"
             value={String(stats.count)}
@@ -635,7 +635,7 @@ function FacturacionPage() {
       </Card>
 
       <Dialog open={Boolean(detailItem)} onOpenChange={(open) => !open && setDetailItem(null)}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Receipt className="h-4 w-4" />Detalle de comprobante</DialogTitle>
             <DialogDescription>Datos guardados en base local. CAE y estado ARCA son simulados.</DialogDescription>
@@ -646,7 +646,7 @@ function FacturacionPage() {
       </Dialog>
 
       <Dialog open={showNewModal} onOpenChange={setShowNewModal}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Plus className="h-4 w-4" />Nuevo Recibo</DialogTitle>
             <DialogDescription>El comprobante se guarda en base de datos. No se envia a ARCA.</DialogDescription>

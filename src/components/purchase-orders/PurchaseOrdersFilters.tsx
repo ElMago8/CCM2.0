@@ -121,7 +121,7 @@ export function PurchaseOrdersFilters(props: PurchaseOrdersFiltersProps) {
             {count > 0 && <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{count}</Badge>}
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-[300px]">
+        <SheetContent side="left" className="w-[300px] max-w-[85vw]">
           <SheetHeader>
             <SheetTitle>Filters</SheetTitle>
           </SheetHeader>

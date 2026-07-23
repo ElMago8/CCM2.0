@@ -161,7 +161,7 @@ export function UserManagement() {
 
       {/* Invite Dialog */}
       <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Invite User</DialogTitle>
             <DialogDescription>Send an invitation email to add a new team member.</DialogDescription>

@@ -260,7 +260,7 @@ function UsuariosPage() {
         </Button>
       </header>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5">
         <StatCard label="Usuarios activos" value={stats.activos} />
         <StatCard label="Administradores" value={stats.admins} />
         <StatCard label="Operadores" value={stats.operadores} />

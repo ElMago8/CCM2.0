@@ -173,7 +173,7 @@ export function MovementFormSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-[400px] sm:max-w-[440px] overflow-y-auto">
+      <SheetContent className="w-full sm:max-w-[440px] overflow-y-auto">
         <SheetHeader>
           <SheetTitle>Registrar movimiento</SheetTitle>
           <SheetDescription>Registrá un movimiento de stock del club.</SheetDescription>

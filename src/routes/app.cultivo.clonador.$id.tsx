@@ -361,7 +361,7 @@ function ClonadorDetailPage() {
             <CardTitle>Capacidad disponible</CardTitle>
             <CardDescription>Slots ocupados vs. capacidad máxima.</CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-3 gap-3">
+          <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="rounded-md border p-3">
               <p className="text-xs text-muted-foreground">Máximo</p>
               <p className="font-mono text-2xl font-semibold">{occupancy?.maxPlants ?? clonador.maxPlants}</p>

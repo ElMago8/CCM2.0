@@ -142,7 +142,7 @@ export function MovementsFilters(props: MovementsFiltersProps) {
             {count > 0 && <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{count}</Badge>}
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-[300px]">
+        <SheetContent side="left" className="w-[300px] max-w-[85vw]">
           <SheetHeader>
             <SheetTitle>Filtros</SheetTitle>
           </SheetHeader>
@@ -157,7 +157,7 @@ export function MovementsFilters(props: MovementsFiltersProps) {
 
   return (
     <div className="rounded-lg border border-border bg-card p-4">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Type */}
         <div>
           <Label className="mb-1.5 block text-xs text-muted-foreground">Tipo</Label>

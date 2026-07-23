@@ -1391,7 +1391,7 @@ function CultivoPage() {
       </Tabs>
 
       <Dialog open={Boolean(detailTarget)} onOpenChange={(open) => !open && setDetailTarget(null)}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
@@ -1414,7 +1414,7 @@ function CultivoPage() {
       </Dialog>
 
       <Dialog open={Boolean(uploadTarget)} onOpenChange={(open) => !open && closeUploadModal()}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Upload className="h-4 w-4" />

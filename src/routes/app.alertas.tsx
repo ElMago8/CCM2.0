@@ -194,7 +194,7 @@ function AlertasPage() {
         <p className="text-sm text-muted-foreground">Seguimiento de stock, cupos, documentación y eventos internos.</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5">
         {cards.map((c) => (
           <div key={c.label} className="rounded-xl border border-border bg-card p-4">
             <p className="text-xs text-muted-foreground">{c.label}</p>
@@ -329,7 +329,7 @@ function AlertDetailSheet({ row, onClose, onResolve }: DetailProps) {
   const n = row.notification;
   return (
     <Sheet open={open} onOpenChange={(o) => { if (!o) onClose(); }}>
-      <SheetContent className="w-[420px] sm:max-w-[460px] overflow-y-auto">
+      <SheetContent className="w-full sm:max-w-[460px] overflow-y-auto">
         <SheetHeader>
           <SheetTitle>{n.title}</SheetTitle>
           <SheetDescription>{fmtDate(n.createdAt)}</SheetDescription>
