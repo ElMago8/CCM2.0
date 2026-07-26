@@ -12,12 +12,12 @@ export function ShortcutsHelpDialog({ open, onOpenChange }: ShortcutsHelpDialogP
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md max-h-[80vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md max-h-[80vh]">
         <DialogHeader>
           <DialogTitle>Keyboard Shortcuts</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 text-sm">
+        <div className="flex-1 overflow-y-auto space-y-4 text-sm">
           {/* Global */}
           <div>
             <h4 className="mb-2 font-medium text-muted-foreground">Global</h4>

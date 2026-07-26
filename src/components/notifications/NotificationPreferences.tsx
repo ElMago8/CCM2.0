@@ -47,7 +47,7 @@ export function NotificationPreferences({ open, onOpenChange }: NotificationPref
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md max-h-[80vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md max-h-[80vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
             <Settings2 className="h-4 w-4" />
@@ -55,7 +55,7 @@ export function NotificationPreferences({ open, onOpenChange }: NotificationPref
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-3">
+        <div className="flex-1 overflow-y-auto space-y-3">
           {PREF_LABELS.map(({ key, label, description }) => (
             <div key={key} className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
               <div className="min-w-0">

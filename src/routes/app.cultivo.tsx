@@ -502,13 +502,15 @@ function CultivoPage() {
         }
         className="space-y-4"
       >
-        <TabsList>
-          <TabsTrigger value="resumen">Resumen</TabsTrigger>
-          <TabsTrigger value="trazabilidad">Trazabilidad avanzada</TabsTrigger>
-          <TabsTrigger value="lotes">Lotes</TabsTrigger>
-          <TabsTrigger value="rendimientos">Rendimientos</TabsTrigger>
-          <TabsTrigger value="inventario">Inventario</TabsTrigger>
-        </TabsList>
+        <div className="overflow-x-auto pb-0.5">
+          <TabsList className="w-max">
+            <TabsTrigger value="resumen">Resumen</TabsTrigger>
+            <TabsTrigger value="trazabilidad">Trazabilidad avanzada</TabsTrigger>
+            <TabsTrigger value="lotes">Lotes</TabsTrigger>
+            <TabsTrigger value="rendimientos">Rendimientos</TabsTrigger>
+            <TabsTrigger value="inventario">Inventario</TabsTrigger>
+          </TabsList>
+        </div>
 
         <TabsContent value="resumen" className="space-y-6">
           <div className="flex justify-end">
@@ -1391,7 +1393,7 @@ function CultivoPage() {
       </Tabs>
 
       <Dialog open={Boolean(detailTarget)} onOpenChange={(open) => !open && setDetailTarget(null)}>
-        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-lg max-h-[90vh]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
@@ -1399,7 +1401,7 @@ function CultivoPage() {
             </DialogTitle>
             <DialogDescription>Informacion asociada a la fila seleccionada.</DialogDescription>
           </DialogHeader>
-          <div className="grid gap-2 rounded-md border bg-muted/30 p-3">
+          <div className="flex-1 overflow-y-auto grid gap-2 rounded-md border bg-muted/30 p-3">
             {detailTarget?.rows.map((row) => (
               <div key={row.label} className="grid gap-1 text-sm sm:grid-cols-[140px_1fr]">
                 <span className="font-medium text-muted-foreground">{row.label}</span>

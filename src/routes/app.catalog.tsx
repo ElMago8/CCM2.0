@@ -642,7 +642,7 @@ function TabProductos({
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-lg max-h-[90vh]">
           <DialogHeader>
             <DialogTitle>
               {editTarget
@@ -650,7 +650,7 @@ function TabProductos({
                 : labelNuevo}
             </DialogTitle>
           </DialogHeader>
-          <div className="grid gap-4 py-2">
+          <div className="flex-1 overflow-y-auto grid gap-4 py-2">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
                 <Label>Código</Label>
@@ -1037,11 +1037,11 @@ function TabLotes({
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-lg max-h-[90vh]">
           <DialogHeader>
             <DialogTitle>{editTarget ? "Editar lote" : "Nuevo lote de producto"}</DialogTitle>
           </DialogHeader>
-          <div className="grid gap-4 py-2">
+          <div className="flex-1 overflow-y-auto grid gap-4 py-2">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
                 <Label>Código lote</Label>
@@ -1365,11 +1365,11 @@ function TabUbicaciones({
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-md max-h-[90vh]">
           <DialogHeader>
             <DialogTitle>{editTarget ? "Editar ubicación" : "Nueva ubicación de stock"}</DialogTitle>
           </DialogHeader>
-          <div className="grid gap-4 py-2">
+          <div className="flex-1 overflow-y-auto grid gap-4 py-2">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
                 <Label>Código</Label>
@@ -1489,25 +1489,27 @@ function CatalogPage() {
       <KpiCards summary={summary} />
 
       <Tabs defaultValue="productos">
-        <TabsList className="mb-2">
-          <TabsTrigger value="productos" className="gap-2">
-            <Package className="h-4 w-4" />
-            Productos
-          </TabsTrigger>
-          <TabsTrigger value="insumos" className="gap-2">
-            <FlaskConical className="h-4 w-4" />
-            Insumos
-          </TabsTrigger>
-          <TabsTrigger value="inventario" className="gap-2">
-            <ClipboardList className="h-4 w-4" />
-            Inventario
-          </TabsTrigger>
-          <TabsTrigger value="lotes" className="gap-2">
-            <BoxIcon className="h-4 w-4" />
-            Lotes
-          </TabsTrigger>
-          {/* Ubicaciones oculto: no relevante para demo */}
-        </TabsList>
+        <div className="overflow-x-auto pb-0.5">
+          <TabsList className="mb-2 w-max">
+            <TabsTrigger value="productos" className="gap-2">
+              <Package className="h-4 w-4" />
+              Productos
+            </TabsTrigger>
+            <TabsTrigger value="insumos" className="gap-2">
+              <FlaskConical className="h-4 w-4" />
+              Insumos
+            </TabsTrigger>
+            <TabsTrigger value="inventario" className="gap-2">
+              <ClipboardList className="h-4 w-4" />
+              Inventario
+            </TabsTrigger>
+            <TabsTrigger value="lotes" className="gap-2">
+              <BoxIcon className="h-4 w-4" />
+              Lotes
+            </TabsTrigger>
+            {/* Ubicaciones oculto: no relevante para demo */}
+          </TabsList>
+        </div>
 
         <TabsContent value="productos">
           <TabProductos

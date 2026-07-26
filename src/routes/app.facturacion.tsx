@@ -635,23 +635,25 @@ function FacturacionPage() {
       </Card>
 
       <Dialog open={Boolean(detailItem)} onOpenChange={(open) => !open && setDetailItem(null)}>
-        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-lg max-h-[90vh]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Receipt className="h-4 w-4" />Detalle de comprobante</DialogTitle>
             <DialogDescription>Datos guardados en base local. CAE y estado ARCA son simulados.</DialogDescription>
           </DialogHeader>
-          {detailItem && <InvoiceDetail invoice={detailItem} />}
+          <div className="flex-1 overflow-y-auto">
+            {detailItem && <InvoiceDetail invoice={detailItem} />}
+          </div>
           <DialogFooter><Button variant="outline" onClick={() => setDetailItem(null)}>Cerrar</Button></DialogFooter>
         </DialogContent>
       </Dialog>
 
       <Dialog open={showNewModal} onOpenChange={setShowNewModal}>
-        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-md max-h-[90vh]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Plus className="h-4 w-4" />Nuevo Recibo</DialogTitle>
             <DialogDescription>El comprobante se guarda en base de datos. No se envia a ARCA.</DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-1 gap-4">
+          <div className="flex-1 overflow-y-auto grid grid-cols-1 gap-4">
             {clienteMode === "socio" && !socios.length && (
               <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-300">
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
