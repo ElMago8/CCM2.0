@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, Droplets, MoreVertical, Pencil, Plus, Trash2 } from "lucide-react";
 import { BulkCreatePlantsDialog } from "@/components/cultivation/BulkCreatePlantsDialog";
 import { DeleteConfirmDialog } from "@/components/cultivation/DeleteConfirmDialog";
@@ -156,6 +156,7 @@ function shortCode(code: string): string {
 function GrowBedDetailPage() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [bed, setBed] = useState<GrowBed | null>(null);
   const [room, setRoom] = useState<GrowRoom | null>(null);
   const [plants, setPlants] = useState<Plant[]>([]);
@@ -209,7 +210,7 @@ function GrowBedDetailPage() {
   useEffect(() => {
     void loadData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, location.state]);
 
   const plantsByPosition = useMemo(() => {
     const map = new Map<number, Plant>();

@@ -254,6 +254,12 @@ function MeasurementsPage() {
 
   const { sorted, col: sCol, dir: sDir, toggle: sort } = useSortable(flatMeasurements);
 
+  // Mantener viewItem sincronizado con el estado actualizado de measurements
+  const viewItemFresh = useMemo(
+    () => viewItem ? (measurements.find((m) => m.id === viewItem.id) ?? viewItem) : null,
+    [viewItem, measurements],
+  );
+
   const summary = useMemo(() => {
     const latest = measurements.slice(0, 6);
     return {
@@ -343,17 +349,21 @@ function MeasurementsPage() {
       notes: form.notes || undefined,
     } as const;
 
-    if (editingId) {
-      const updated = await updateMeasurement(editingId, payload);
-      setMeasurements((current) => current.map((m) => m.id === editingId ? updated : m));
-      setMessage(`Medicion actualizada con estado ${STATUS_LABEL[updated.status]}.`);
-      setEditingId(null);
-      setForm(initialForm);
-    } else {
-      const created = await createMeasurement(payload);
-      setMeasurements((current) => [created, ...current]);
-      setForm((current) => ({ ...initialForm, roomId: current.roomId, bedId: current.bedId }));
-      setMessage(`Medicion guardada con estado ${STATUS_LABEL[created.status]}.`);
+    try {
+      if (editingId) {
+        await updateMeasurement(editingId, payload);
+        await loadMeasurements();
+        setMessage("Medicion actualizada correctamente.");
+        setEditingId(null);
+        setForm(initialForm);
+      } else {
+        const created = await createMeasurement(payload);
+        setForm((current) => ({ ...initialForm, roomId: current.roomId, bedId: current.bedId }));
+        setMessage(`Medicion guardada con estado ${STATUS_LABEL[created.status]}.`);
+        await loadMeasurements();
+      }
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "No se pudo guardar la medicion.");
     }
   }
 
@@ -588,61 +598,61 @@ function MeasurementsPage() {
           <DialogHeader>
             <DialogTitle>Detalle de medicion</DialogTitle>
           </DialogHeader>
-          {viewItem ? (
+          {viewItemFresh ? (
             <div className="flex-1 overflow-y-auto space-y-4 pr-1">
               <div className="flex items-center gap-2">
-                {statusBadge(viewItem.status)}
-                <span className="text-sm text-muted-foreground">{TYPE_LABEL[viewItem.measurementType]}</span>
+                {statusBadge(viewItemFresh.status)}
+                <span className="text-sm text-muted-foreground">{TYPE_LABEL[viewItemFresh.measurementType]}</span>
               </div>
 
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">General</p>
                 <div className="rounded-lg border bg-muted/30 px-4">
-                  <DetailRow label="Fecha" value={viewItem.date} />
-                  <DetailRow label="Hora" value={viewItem.time} />
-                  <DetailRow label="Sala" value={roomName(viewItem.roomId)} />
-                  <DetailRow label="Camilla" value={bedName(viewItem.bedId)} />
-                  <DetailRow label="Planta" value={viewItem.plantId ? plantName(viewItem.plantId) : undefined} />
-                  <DetailRow label="Madre" value={viewItem.motherPlantId ? motherName(viewItem.motherPlantId) : undefined} />
-                  <DetailRow label="Lote" value={viewItem.batchId} />
-                  <DetailRow label="Metodo" value={viewItem.measurementMethod ? METHOD_LABEL[viewItem.measurementMethod] : undefined} />
-                  <DetailRow label="Responsable" value={viewItem.responsibleName} />
+                  <DetailRow label="Fecha" value={viewItemFresh.date} />
+                  <DetailRow label="Hora" value={viewItemFresh.time} />
+                  <DetailRow label="Sala" value={roomName(viewItemFresh.roomId)} />
+                  <DetailRow label="Camilla" value={bedName(viewItemFresh.bedId)} />
+                  <DetailRow label="Planta" value={viewItemFresh.plantId ? plantName(viewItemFresh.plantId) : undefined} />
+                  <DetailRow label="Madre" value={viewItemFresh.motherPlantId ? motherName(viewItemFresh.motherPlantId) : undefined} />
+                  <DetailRow label="Lote" value={viewItemFresh.batchId} />
+                  <DetailRow label="Metodo" value={viewItemFresh.measurementMethod ? METHOD_LABEL[viewItemFresh.measurementMethod] : undefined} />
+                  <DetailRow label="Responsable" value={viewItemFresh.responsibleName} />
                 </div>
               </div>
 
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Liquido</p>
                 <div className="rounded-lg border bg-muted/30 px-4">
-                  <DetailRow label="PH liquido" value={viewItem.liquidPH != null ? `${viewItem.liquidPH}` : undefined} />
-                  <DetailRow label="PPM liquido" value={viewItem.liquidPPM != null ? `${viewItem.liquidPPM} ppm` : undefined} />
-                  <DetailRow label="EC liquido" value={viewItem.liquidEC != null ? `${viewItem.liquidEC} mS/cm` : undefined} />
+                  <DetailRow label="PH liquido" value={viewItemFresh.liquidPH != null ? `${viewItemFresh.liquidPH}` : undefined} />
+                  <DetailRow label="PPM liquido" value={viewItemFresh.liquidPPM != null ? `${viewItemFresh.liquidPPM} ppm` : undefined} />
+                  <DetailRow label="EC liquido" value={viewItemFresh.liquidEC != null ? `${viewItemFresh.liquidEC} mS/cm` : undefined} />
                 </div>
               </div>
 
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Sustrato</p>
                 <div className="rounded-lg border bg-muted/30 px-4">
-                  <DetailRow label="PH sustrato" value={viewItem.substratePH != null ? `${viewItem.substratePH}` : undefined} />
-                  <DetailRow label="PPM sustrato" value={viewItem.substratePPM != null ? `${viewItem.substratePPM} ppm` : undefined} />
-                  <DetailRow label="EC sustrato" value={viewItem.substrateEC != null ? `${viewItem.substrateEC} mS/cm` : undefined} />
-                  <DetailRow label="Temp. sustrato" value={viewItem.substrateTempC != null ? `${viewItem.substrateTempC} °C` : undefined} />
+                  <DetailRow label="PH sustrato" value={viewItemFresh.substratePH != null ? `${viewItemFresh.substratePH}` : undefined} />
+                  <DetailRow label="PPM sustrato" value={viewItemFresh.substratePPM != null ? `${viewItemFresh.substratePPM} ppm` : undefined} />
+                  <DetailRow label="EC sustrato" value={viewItemFresh.substrateEC != null ? `${viewItemFresh.substrateEC} mS/cm` : undefined} />
+                  <DetailRow label="Temp. sustrato" value={viewItemFresh.substrateTempC != null ? `${viewItemFresh.substrateTempC} °C` : undefined} />
                 </div>
               </div>
 
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Drenaje</p>
                 <div className="rounded-lg border bg-muted/30 px-4">
-                  <DetailRow label="PH drenaje" value={viewItem.runoffPH != null ? `${viewItem.runoffPH}` : undefined} />
-                  <DetailRow label="PPM drenaje" value={viewItem.runoffPPM != null ? `${viewItem.runoffPPM} ppm` : undefined} />
-                  <DetailRow label="EC drenaje" value={viewItem.runoffEC != null ? `${viewItem.runoffEC} mS/cm` : undefined} />
-                  <DetailRow label="Temp. agua" value={viewItem.waterTempC != null ? `${viewItem.waterTempC} °C` : undefined} />
+                  <DetailRow label="PH drenaje" value={viewItemFresh.runoffPH != null ? `${viewItemFresh.runoffPH}` : undefined} />
+                  <DetailRow label="PPM drenaje" value={viewItemFresh.runoffPPM != null ? `${viewItemFresh.runoffPPM} ppm` : undefined} />
+                  <DetailRow label="EC drenaje" value={viewItemFresh.runoffEC != null ? `${viewItemFresh.runoffEC} mS/cm` : undefined} />
+                  <DetailRow label="Temp. agua" value={viewItemFresh.waterTempC != null ? `${viewItemFresh.waterTempC} °C` : undefined} />
                 </div>
               </div>
 
-              {viewItem.notes ? (
+              {viewItemFresh.notes ? (
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Observaciones</p>
-                  <p className="rounded-lg border bg-muted/30 px-4 py-3 text-sm">{viewItem.notes}</p>
+                  <p className="rounded-lg border bg-muted/30 px-4 py-3 text-sm">{viewItemFresh.notes}</p>
                 </div>
               ) : null}
             </div>
