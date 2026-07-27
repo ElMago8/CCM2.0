@@ -244,3 +244,41 @@ export async function createMeasurement(payload: CreateMeasurementPayload): Prom
     },
   );
 }
+
+export async function updateMeasurement(
+  id: string,
+  payload: CreateMeasurementPayload,
+): Promise<CultivationMeasurement> {
+  return withMockFallback(
+    async () =>
+      mapApiMedicion(
+        await apiRequest<ApiMedicion>(`/cultivation/measurements/${id}`, {
+          method: "PATCH",
+          body: JSON.stringify(toApiPayload(payload)),
+        }),
+      ),
+    () => {
+      const idx = cultivationMeasurements.findIndex((m) => m.id === id);
+      if (idx === -1) throw new Error("Medición no encontrada");
+      const updated: CultivationMeasurement = {
+        ...payload,
+        id,
+        status: getLocalMeasurementStatus(payload),
+      };
+      cultivationMeasurements[idx] = updated;
+      return updated;
+    },
+  );
+}
+
+export async function deleteMeasurement(id: string): Promise<void> {
+  return withMockFallback(
+    async () => {
+      await apiRequest<void>(`/cultivation/measurements/${id}`, { method: "DELETE" });
+    },
+    () => {
+      const idx = cultivationMeasurements.findIndex((m) => m.id === id);
+      if (idx !== -1) cultivationMeasurements.splice(idx, 1);
+    },
+  );
+}
