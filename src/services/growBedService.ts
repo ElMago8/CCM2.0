@@ -120,7 +120,11 @@ function toApiGrowBedPayload(payload: CreateGrowBedPayload | UpdateGrowBedPayloa
 
 export async function getGrowBeds(): Promise<GrowBed[]> {
   return withMockFallback(
-    async () => (await apiRequest<ApiGrowBed[]>("/cultivation/beds")).map(mapApiGrowBed),
+    async () => {
+      const beds = (await apiRequest<ApiGrowBed[]>("/cultivation/beds")).map(mapApiGrowBed);
+      beds.forEach((bed) => { if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed); });
+      return beds;
+    },
     () => growBeds,
   );
 }
@@ -137,7 +141,11 @@ export async function getGrowBedById(id: string): Promise<GrowBed | null> {
     return growBeds.find((bed) => bed.id === id) ?? null;
   }
   return withMockFallback(
-    async () => mapApiGrowBed(await apiRequest<ApiGrowBed>(`/cultivation/beds/${id}`)),
+    async () => {
+      const bed = mapApiGrowBed(await apiRequest<ApiGrowBed>(`/cultivation/beds/${id}`));
+      if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed);
+      return bed;
+    },
     () => growBeds.find((bed) => bed.id === id) ?? null,
   );
 }
