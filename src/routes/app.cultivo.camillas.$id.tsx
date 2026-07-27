@@ -474,31 +474,31 @@ function GrowBedDetailPage() {
           <CardTitle>Control de parametros</CardTitle>
           <CardDescription>Ultimas mediciones quimicas asociadas a esta camilla.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Ultimo PH sustrato", latestMeasurement?.substratePH],
-            ["Ultimo PPM sustrato", latestMeasurement?.substratePPM],
-            ["Ultimo EC sustrato", latestMeasurement?.substrateEC],
-            ["Ultimo PH liquido", latestMeasurement?.liquidPH],
-            ["Ultimo PPM liquido", latestMeasurement?.liquidPPM],
-            ["Ultimo EC liquido", latestMeasurement?.liquidEC],
-            ["Ultimo PH drenaje", latestMeasurement?.runoffPH],
-            ["Ultimo PPM drenaje", latestMeasurement?.runoffPPM],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-md border p-3">
-              <p className="text-xs text-muted-foreground">{label}</p>
-              <p className="font-mono text-xl font-semibold">{value ?? "-"}</p>
+        <CardContent className="space-y-3">
+          {latestMeasurement ? (
+            <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Ultimo PH sustrato", latestMeasurement.substratePH],
+                ["Ultimo PPM sustrato", latestMeasurement.substratePPM],
+                ["Ultimo EC sustrato", latestMeasurement.substrateEC],
+                ["Ultimo PH liquido", latestMeasurement.liquidPH],
+                ["Ultimo PPM liquido", latestMeasurement.liquidPPM],
+                ["Ultimo EC liquido", latestMeasurement.liquidEC],
+                ["Ultimo PH drenaje", latestMeasurement.runoffPH],
+                ["Ultimo PPM drenaje", latestMeasurement.runoffPPM],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-md border p-3">
+                  <p className="text-xs text-muted-foreground">{label}</p>
+                  <p className="font-mono text-xl font-semibold">{value ?? "-"}</p>
+                </div>
+              ))}
+              <div className="flex items-center justify-between rounded-md border p-3 sm:col-span-2 lg:col-span-4">
+                <span className="text-muted-foreground">Estado general</span>
+                <Badge variant="outline" className={PARAM_STATUS_CLASS[latestMeasurement.status]}>{latestMeasurement.status}</Badge>
+              </div>
             </div>
-          ))}
-          <div className="flex items-center justify-between rounded-md border p-3 sm:col-span-2 lg:col-span-4">
-            <span className="text-muted-foreground">Estado general</span>
-            {latestMeasurement ? (
-              <Badge variant="outline" className={PARAM_STATUS_CLASS[latestMeasurement.status]}>{latestMeasurement.status}</Badge>
-            ) : (
-              <span>Sin mediciones</span>
-            )}
-          </div>
-          <Button asChild variant="outline" className="gap-2 sm:col-span-2 lg:col-span-4">
+          ) : null}
+          <Button asChild variant="outline" className="gap-2 w-full">
             <Link to="/app/cultivo/mediciones" search={{}}>
               <Plus className="h-4 w-4" />
               Registrar medicion
