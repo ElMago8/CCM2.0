@@ -259,16 +259,15 @@ function ClonadorDetailPage() {
           tipo: "mixed",
           salaCultivoId: Number(clonador.roomId),
           clonadorId: Number(clonador.id),
-          phSustrato: incSubstratePH ? optNum(mSubstratePH) : undefined,
-          ppmSustrato: incSubstratePPM ? optNum(mSubstratePPM) : undefined,
-          phLiquido: incLiquidPH ? optNum(mLiquidPH) : undefined,
-          ppmLiquido: incLiquidPPM ? optNum(mLiquidPPM) : undefined,
+          phSustrato: optNum(mSubstratePH),
+          ppmSustrato: optNum(mSubstratePPM),
+          phLiquido: optNum(mLiquidPH),
+          ppmLiquido: optNum(mLiquidPPM),
           estado: "normal",
           metodo: "manual_meter",
         }),
       });
       setMSubstratePH(""); setMSubstratePPM(""); setMLiquidPH(""); setMLiquidPPM("");
-      setIncSubstratePH(false); setIncSubstratePPM(false); setIncLiquidPH(false); setIncLiquidPPM(false);
       await loadData();
     } catch (err) {
       setMError(err instanceof Error ? err.message : "No se pudo registrar la medición.");
@@ -490,57 +489,39 @@ function ClonadorDetailPage() {
 
           <div className="rounded-md border p-4 space-y-4">
             <p className="text-sm font-medium">Registrar nueva medición</p>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Checkbox id="incSubstratePH" checked={incSubstratePH} onCheckedChange={(v) => setIncSubstratePH(Boolean(v))} />
-                  <Label htmlFor="incSubstratePH" className="cursor-pointer text-sm">PH sustrato</Label>
-                </div>
-                {incSubstratePH && (
-                  <Input type="number" min="0" max="14" step="0.01" placeholder="0.00"
-                    value={mSubstratePH} onChange={(e) => setMSubstratePH(e.target.value)} />
-                )}
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">PH sustrato</Label>
+                <Input type="number" min="0" max="14" step="0.01" placeholder="—"
+                  value={mSubstratePH} onChange={(e) => setMSubstratePH(e.target.value)} />
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Checkbox id="incSubstratePPM" checked={incSubstratePPM} onCheckedChange={(v) => setIncSubstratePPM(Boolean(v))} />
-                  <Label htmlFor="incSubstratePPM" className="cursor-pointer text-sm">PPM sustrato</Label>
-                </div>
-                {incSubstratePPM && (
-                  <Input type="number" min="0" step="1" placeholder="0"
-                    value={mSubstratePPM} onChange={(e) => setMSubstratePPM(e.target.value)} />
-                )}
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">PPM sustrato</Label>
+                <Input type="number" min="0" step="1" placeholder="—"
+                  value={mSubstratePPM} onChange={(e) => setMSubstratePPM(e.target.value)} />
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Checkbox id="incLiquidPH" checked={incLiquidPH} onCheckedChange={(v) => setIncLiquidPH(Boolean(v))} />
-                  <Label htmlFor="incLiquidPH" className="cursor-pointer text-sm">PH líquido</Label>
-                </div>
-                {incLiquidPH && (
-                  <Input type="number" min="0" max="14" step="0.01" placeholder="0.00"
-                    value={mLiquidPH} onChange={(e) => setMLiquidPH(e.target.value)} />
-                )}
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">PH líquido</Label>
+                <Input type="number" min="0" max="14" step="0.01" placeholder="—"
+                  value={mLiquidPH} onChange={(e) => setMLiquidPH(e.target.value)} />
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Checkbox id="incLiquidPPM" checked={incLiquidPPM} onCheckedChange={(v) => setIncLiquidPPM(Boolean(v))} />
-                  <Label htmlFor="incLiquidPPM" className="cursor-pointer text-sm">PPM líquido</Label>
-                </div>
-                {incLiquidPPM && (
-                  <Input type="number" min="0" step="1" placeholder="0"
-                    value={mLiquidPPM} onChange={(e) => setMLiquidPPM(e.target.value)} />
-                )}
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">PPM líquido</Label>
+                <Input type="number" min="0" step="1" placeholder="—"
+                  value={mLiquidPPM} onChange={(e) => setMLiquidPPM(e.target.value)} />
               </div>
             </div>
 
-            {anyMedicion && (
-              <div className="flex justify-end">
-                <Button className="gap-2" disabled={mSaving} onClick={() => void handleRegisterMedicion()}>
-                  <FlaskConical className="h-4 w-4" />
-                  {mSaving ? "Registrando..." : "Registrar medición"}
-                </Button>
-              </div>
-            )}
+            <div className="flex justify-end">
+              <Button
+                className="gap-2"
+                disabled={mSaving || (!mSubstratePH && !mSubstratePPM && !mLiquidPH && !mLiquidPPM)}
+                onClick={() => void handleRegisterMedicion()}
+              >
+                <FlaskConical className="h-4 w-4" />
+                {mSaving ? "Registrando..." : "Registrar medición"}
+              </Button>
+            </div>
 
             {mError && (
               <p className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{mError}</p>

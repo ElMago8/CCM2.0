@@ -175,6 +175,7 @@ function filterMockMeasurements(filters: MeasurementFilters) {
     .filter((item) => {
       if (filters.roomId && item.roomId !== filters.roomId) return false;
       if (filters.bedId && item.bedId !== filters.bedId) return false;
+      if (filters.clonadorId && item.clonadorId !== filters.clonadorId) return false;
       if (filters.plantId && item.plantId !== filters.plantId) return false;
       if (filters.motherPlantId && item.motherPlantId !== filters.motherPlantId) return false;
       if (filters.batchId && item.batchId !== filters.batchId) return false;
