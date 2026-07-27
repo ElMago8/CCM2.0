@@ -255,6 +255,11 @@ function MeasurementsPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.dateFrom, filters.dateTo, filters.roomId, filters.bedId, filters.plantId, filters.motherPlantId, filters.measurementType, filters.status]);
 
+  const plantsForBed = useMemo(
+    () => form.bedId === "none" ? [] : plants.filter((p) => p.bedId === form.bedId),
+    [plants, form.bedId],
+  );
+
   const flatMeasurements = useMemo(() => measurements.map((m) => ({
     ...m,
     _roomName: rooms.find((r) => r.id === m.roomId)?.name ?? m.roomId ?? "-",
@@ -447,13 +452,13 @@ function MeasurementsPage() {
                 <div className="space-y-2"><Label>Hora</Label><Input type="time" value={form.time} onChange={(event) => setForm({ ...form, time: event.target.value })} /></div>
                 <div className="space-y-2 sm:col-span-2">
                   <Label>Sala</Label>
-                  <Select value={form.roomId} onValueChange={(roomId) => setForm({ ...form, roomId, bedId: "none" })}>
+                  <Select value={form.roomId} onValueChange={(roomId) => setForm({ ...form, roomId, bedId: "none", plantId: "none" })}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent><SelectItem value="none">Sin sala</SelectItem>{rooms.map((room) => <SelectItem key={room.id} value={room.id}>{room.name}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
-                <div className="space-y-2"><Label>Camilla</Label><Select value={form.bedId} onValueChange={(bedId) => setForm({ ...form, bedId })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Sin camilla</SelectItem>{beds.map((bed) => <SelectItem key={bed.id} value={bed.id}>{bed.name}</SelectItem>)}</SelectContent></Select></div>
-                <div className="space-y-2"><Label>Planta</Label><Select value={form.plantId} onValueChange={(plantId) => setForm({ ...form, plantId })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Sin planta</SelectItem>{plants.map((plant) => <SelectItem key={plant.id} value={plant.id}>{plant.internalCode}</SelectItem>)}</SelectContent></Select></div>
+                <div className="space-y-2"><Label>Camilla</Label><Select value={form.bedId} onValueChange={(bedId) => setForm({ ...form, bedId, plantId: "none" })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Sin camilla</SelectItem>{beds.map((bed) => <SelectItem key={bed.id} value={bed.id}>{bed.name}</SelectItem>)}</SelectContent></Select></div>
+                <div className="space-y-2"><Label>Planta</Label><Select value={form.plantId} onValueChange={(plantId) => setForm({ ...form, plantId })} disabled={form.bedId === "none"}><SelectTrigger><SelectValue placeholder={form.bedId === "none" ? "Seleccioná una camilla" : "Sin planta"} /></SelectTrigger><SelectContent><SelectItem value="none">Sin planta</SelectItem>{plantsForBed.map((plant) => <SelectItem key={plant.id} value={plant.id}>{plant.internalCode}</SelectItem>)}</SelectContent></Select></div>
                 <div className="space-y-2"><Label>Madre</Label><Select value={form.motherPlantId} onValueChange={(motherPlantId) => setForm({ ...form, motherPlantId })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Sin madre</SelectItem>{mothers.map((mother) => <SelectItem key={mother.id} value={mother.id}>{mother.code}</SelectItem>)}</SelectContent></Select></div>
                 <div className="space-y-2"><Label>Lote</Label><Input value={form.batchId} onChange={(event) => setForm({ ...form, batchId: event.target.value })} /></div>
               </div>
