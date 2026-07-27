@@ -39,10 +39,15 @@ interface ApiMedicion {
   madreId: number | null;
   phLiquido: number | null;
   ppmLiquido: number | null;
+  ecLiquido: number | null;
   phSustrato: number | null;
   ppmSustrato: number | null;
+  ecSustrato: number | null;
   phDrenaje: number | null;
   ppmDrenaje: number | null;
+  ecDrenaje: number | null;
+  tempAgua: number | null;
+  tempSustrato: number | null;
   estado: string;
   metodo: string | null;
   responsable: string | null;
@@ -107,10 +112,15 @@ function mapApiMedicion(item: ApiMedicion): CultivationMeasurement {
     relatedModule,
     liquidPH: item.phLiquido ?? undefined,
     liquidPPM: item.ppmLiquido ?? undefined,
+    liquidEC: item.ecLiquido ?? undefined,
     substratePH: item.phSustrato ?? undefined,
     substratePPM: item.ppmSustrato ?? undefined,
+    substrateEC: item.ecSustrato ?? undefined,
     runoffPH: item.phDrenaje ?? undefined,
     runoffPPM: item.ppmDrenaje ?? undefined,
+    runoffEC: item.ecDrenaje ?? undefined,
+    waterTempC: item.tempAgua ?? undefined,
+    substrateTempC: item.tempSustrato ?? undefined,
     measurementMethod: (item.metodo as MeasurementMethod) ?? undefined,
     responsibleName: item.responsable ?? undefined,
     notes: item.observaciones ?? undefined,
@@ -130,10 +140,15 @@ function toApiPayload(payload: CreateMeasurementPayload) {
     madreId: payload.motherPlantId ? Number(payload.motherPlantId) : undefined,
     phLiquido: payload.liquidPH,
     ppmLiquido: payload.liquidPPM,
+    ecLiquido: payload.liquidEC,
     phSustrato: payload.substratePH,
     ppmSustrato: payload.substratePPM,
+    ecSustrato: payload.substrateEC,
     phDrenaje: payload.runoffPH,
     ppmDrenaje: payload.runoffPPM,
+    ecDrenaje: payload.runoffEC,
+    tempAgua: payload.waterTempC,
+    tempSustrato: payload.substrateTempC,
     estado,
     metodo: payload.measurementMethod,
     responsable: payload.responsibleName,
