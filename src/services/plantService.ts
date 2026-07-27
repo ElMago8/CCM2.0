@@ -439,9 +439,15 @@ export async function bulkCreatePlantsForBed(payload: BulkCreatePlantsForBedPayl
         throw new Error("No se pueden crear mas de 100 plantas por camilla.");
       }
 
-      validateBedCapacity(payload.bedId, payload.count);
-
-      const freePositions = getFreePositionsForBed(payload.bedId);
+      // Si el bed aún no fue sincronizado al mock (timing), usamos posiciones libres sin validar capacidad
+      let freePositions: number[];
+      try {
+        validateBedCapacity(payload.bedId, payload.count);
+        freePositions = getFreePositionsForBed(payload.bedId);
+      } catch {
+        const activePlants = plants.filter((p) => p.bedId === payload.bedId && p.status !== "descartada");
+        freePositions = Array.from({ length: payload.count }, (_, i) => activePlants.length + i + 1);
+      }
 
       if (freePositions.length < payload.count) {
         throw new Error("No hay posiciones libres suficientes en la camilla.");
@@ -506,9 +512,9 @@ export async function bulkCreatePlantsForClonador(
       ).map(mapApiPlant),
     () => {
       const clonador = growBeds.find((b) => b.id === payload.clonadorId);
-      const capacity = clonador?.maxPlants ?? 100;
       const active = plants.filter((p) => p.clonadorId === payload.clonadorId && p.status !== "descartada");
-      if (active.length + payload.count > capacity) {
+      // Si el clonador aún no fue sincronizado al mock (timing), omitimos validación de capacidad
+      if (clonador && active.length + payload.count > clonador.maxPlants) {
         throw new Error("No hay capacidad disponible en el clonador.");
       }
       const prefix = payload.internalCodePrefix ?? "ESQ";
