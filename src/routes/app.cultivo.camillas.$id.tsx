@@ -499,7 +499,7 @@ function GrowBedDetailPage() {
             </div>
           ) : null}
           <Button asChild variant="outline" className="gap-2 w-full">
-            <Link to="/app/cultivo/mediciones" search={{}}>
+            <Link to="/app/cultivo/mediciones" search={{ roomId: bed.roomId, bedId: bed.id }}>
               <Plus className="h-4 w-4" />
               Registrar medicion
             </Link>

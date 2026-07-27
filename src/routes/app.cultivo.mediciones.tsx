@@ -59,6 +59,10 @@ import type {
 } from "@/types/cultivation";
 
 export const Route = createFileRoute("/app/cultivo/mediciones")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    roomId: typeof search.roomId === "string" ? search.roomId : undefined,
+    bedId: typeof search.bedId === "string" ? search.bedId : undefined,
+  }),
   head: () => ({ meta: [{ title: "Mediciones PH / PPM - Cannabis Club Manager" }] }),
   component: MeasurementsPage,
 });
@@ -195,12 +199,17 @@ function DetailRow({ label, value }: { label: string; value: React.ReactNode }) 
 }
 
 function MeasurementsPage() {
+  const { roomId: prefillRoomId, bedId: prefillBedId } = Route.useSearch();
   const [rooms, setRooms] = useState<GrowRoom[]>([]);
   const [beds, setBeds] = useState<GrowBed[]>([]);
   const [plants, setPlants] = useState<Plant[]>([]);
   const [mothers, setMothers] = useState<MotherPlant[]>([]);
   const [measurements, setMeasurements] = useState<CultivationMeasurement[]>([]);
-  const [form, setForm] = useState<MeasurementForm>(initialForm);
+  const [form, setForm] = useState<MeasurementForm>(() => ({
+    ...initialForm,
+    roomId: prefillRoomId ?? "none",
+    bedId: prefillBedId ?? "none",
+  }));
   const [editingId, setEditingId] = useState<string | null>(null);
   const [viewItem, setViewItem] = useState<CultivationMeasurement | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
