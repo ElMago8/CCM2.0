@@ -206,7 +206,7 @@ function OperationalCalendarPage() {
       </header>
 
       <div className="rounded-xl border border-border bg-card p-3 shadow-xs">
-        <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
           {([
             { label: "Pendientes",      value: cards.pending,        Icon: Clock,         accent: "bg-slate-500",  panel: "bg-slate-500/10",  iconClass: "text-slate-600 dark:text-slate-400" },
             { label: "En curso",        value: cards.inProgress,     Icon: PlayCircle,    accent: "bg-sky-500",    panel: "bg-sky-500/10",    iconClass: "text-sky-600 dark:text-sky-400" },
@@ -229,7 +229,7 @@ function OperationalCalendarPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[420px_1fr]">
+      <div className="grid gap-4 xl:grid-cols-[420px_1fr] [&>*]:min-w-0">
         <Card>
           <CardHeader>
             <CardTitle>Crear tarea</CardTitle>

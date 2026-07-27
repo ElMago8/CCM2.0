@@ -303,7 +303,7 @@ function MeasurementsPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[440px_1fr]">
+      <div className="grid gap-4 xl:grid-cols-[440px_1fr] [&>*]:min-w-0">
         <Card>
           <CardHeader>
             <CardTitle>Nueva medicion</CardTitle>

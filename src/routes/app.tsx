@@ -59,7 +59,7 @@ function AppLayout() {
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <Header />
-          <main className="flex-1 p-4 pb-20 md:p-8 md:pb-8">
+          <main className="flex-1 overflow-x-hidden p-4 pb-20 md:p-8 md:pb-8">
             <AnimatePresence mode="wait">
               <PageTransition routeKey={location.pathname}>
                 <Outlet />

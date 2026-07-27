@@ -116,7 +116,7 @@ function VPDTablePage() {
       </header>
 
       {/* Bloque principal: tabla + calculadora */}
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px] [&>*]:min-w-0">
         <Card>
           <CardHeader>
             <CardTitle>Matriz VPD</CardTitle>
