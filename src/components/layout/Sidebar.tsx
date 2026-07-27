@@ -81,17 +81,20 @@ export function Sidebar({ onNavigate }: SidebarProps) {
       data-tour="sidebar"
       className="flex h-full flex-col bg-sidebar text-sidebar-foreground"
     >
-      <div className="flex h-14 items-center gap-2 px-5">
+      <Link
+        to="/app/dashboard"
+        onClick={onNavigate}
+        className="flex h-14 min-w-0 items-center gap-2 pl-5 pr-10 hover:opacity-80 transition-opacity"
+      >
         <img
           src={tickerLogo}
-          alt=""
-          aria-hidden="true"
+          alt="Cannabis Club Manager"
           className="h-[52px] w-[52px] shrink-0 object-contain"
         />
-        <span className="text-sm font-semibold tracking-tight text-sidebar-foreground">
+        <span className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
           Cannabis Club Manager
         </span>
-      </div>
+      </Link>
 
       <div className="px-3 pb-2">
         <span className="block px-2 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-sidebar-foreground/50">
