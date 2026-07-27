@@ -255,10 +255,11 @@ function MeasurementsPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.dateFrom, filters.dateTo, filters.roomId, filters.bedId, filters.plantId, filters.motherPlantId, filters.measurementType, filters.status]);
 
-  const plantsForBed = useMemo(
-    () => form.bedId === "none" ? [] : plants.filter((p) => p.bedId === form.bedId),
-    [plants, form.bedId],
-  );
+  const plantsForBed = useMemo(() => {
+    if (form.bedId === "none") return [];
+    // GrowBed.id es "1" pero Plant.bedId llega como "camilla-1" desde la API
+    return plants.filter((p) => p.bedId === form.bedId || p.bedId === `camilla-${form.bedId}`);
+  }, [plants, form.bedId]);
 
   const flatMeasurements = useMemo(() => measurements.map((m) => ({
     ...m,
