@@ -485,23 +485,54 @@ export interface BulkCreatePlantsForClonadorPayload {
 export async function bulkCreatePlantsForClonador(
   payload: BulkCreatePlantsForClonadorPayload,
 ): Promise<Plant[]> {
-  return (
-    await apiRequest<ApiPlant[]>(`/cultivation/clonadores/${payload.clonadorId}/bulk`, {
-      method: "POST",
-      body: JSON.stringify({
-        count: payload.count,
-        internalCodePrefix: payload.internalCodePrefix ?? "ESQ",
-        geneticsId: payload.geneticsId ? Number(payload.geneticsId) : undefined,
-        motherPlantId: payload.motherPlantId ? Number(payload.motherPlantId) : undefined,
-        batchId: payload.batchId ? Number(payload.batchId) : undefined,
-        origin: payload.origin ?? "esqueje",
-        stage: payload.stage ?? "vegetativo",
-        status: payload.status ?? "normal",
-        startDate: payload.startDate,
-        notes: payload.notes,
-      }),
-    })
-  ).map(mapApiPlant);
+  return withMockFallback(
+    async () =>
+      (
+        await apiRequest<ApiPlant[]>(`/cultivation/clonadores/${payload.clonadorId}/bulk`, {
+          method: "POST",
+          body: JSON.stringify({
+            count: payload.count,
+            internalCodePrefix: payload.internalCodePrefix ?? "ESQ",
+            geneticsId: payload.geneticsId ? Number(payload.geneticsId) : undefined,
+            motherPlantId: payload.motherPlantId ? Number(payload.motherPlantId) : undefined,
+            batchId: payload.batchId ? Number(payload.batchId) : undefined,
+            origin: payload.origin ?? "esqueje",
+            stage: payload.stage ?? "vegetativo",
+            status: payload.status ?? "normal",
+            startDate: payload.startDate,
+            notes: payload.notes,
+          }),
+        })
+      ).map(mapApiPlant),
+    () => {
+      const clonador = growBeds.find((b) => b.id === payload.clonadorId);
+      const capacity = clonador?.maxPlants ?? 100;
+      const active = plants.filter((p) => p.clonadorId === payload.clonadorId && p.status !== "descartada");
+      if (active.length + payload.count > capacity) {
+        throw new Error("No hay capacidad disponible en el clonador.");
+      }
+      const prefix = payload.internalCodePrefix ?? "ESQ";
+      const created = Array.from({ length: payload.count }, (_, i) => {
+        const plant: Plant = {
+          id: createMockId("plant"),
+          internalCode: `${prefix}-${String(active.length + i + 1).padStart(3, "0")}`,
+          clonadorId: payload.clonadorId,
+          origin: payload.origin ?? "esqueje",
+          stage: payload.stage ?? "vegetativo",
+          status: payload.status ?? "normal",
+          startDate: payload.startDate,
+          stageStartDate: payload.startDate,
+          geneticsId: payload.geneticsId,
+          motherPlantId: payload.motherPlantId,
+          batchId: payload.batchId,
+          notes: payload.notes,
+        };
+        plants.push(plant);
+        return plant;
+      });
+      return created;
+    },
+  );
 }
 
 export async function updatePlantStage(

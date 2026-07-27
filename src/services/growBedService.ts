@@ -286,26 +286,36 @@ function mapApiClonador(c: ApiClonador): GrowBed {
 
 export async function getClonadores(): Promise<GrowBed[]> {
   return withMockFallback(
-    async () => (await apiRequest<ApiClonador[]>("/cultivation/clonadores")).map(mapApiClonador),
+    async () => {
+      const beds = (await apiRequest<ApiClonador[]>("/cultivation/clonadores")).map(mapApiClonador);
+      beds.forEach((bed) => { if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed); });
+      return beds;
+    },
     () => growBeds.filter((b) => b.tipo === "clonador"),
   );
 }
 
 export async function getCamillasOnly(): Promise<GrowBed[]> {
   return withMockFallback(
-    async () => (await apiRequest<ApiGrowBed[]>("/cultivation/beds")).map(mapApiGrowBed),
+    async () => {
+      const beds = (await apiRequest<ApiGrowBed[]>("/cultivation/beds")).map(mapApiGrowBed);
+      beds.forEach((bed) => { if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed); });
+      return beds;
+    },
     () => growBeds.filter((b) => b.tipo !== "clonador"),
   );
 }
 
 export async function getClonadorById(id: string): Promise<GrowBed | null> {
   try {
-    return mapApiClonador(await apiRequest<ApiClonador>(`/cultivation/clonadores/${id}`));
-  } catch { return null; }
+    const bed = mapApiClonador(await apiRequest<ApiClonador>(`/cultivation/clonadores/${id}`));
+    if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed);
+    return bed;
+  } catch { return growBeds.find((b) => b.id === id) ?? null; }
 }
 
 export async function createClonador(payload: Omit<CreateGrowBedPayload, "tipo">): Promise<GrowBed> {
-  return mapApiClonador(
+  const bed = mapApiClonador(
     await apiRequest<ApiClonador>("/cultivation/clonadores", {
       method: "POST",
       body: JSON.stringify({
@@ -319,6 +329,8 @@ export async function createClonador(payload: Omit<CreateGrowBedPayload, "tipo">
       }),
     }),
   );
+  if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed);
+  return bed;
 }
 
 export async function updateClonador(id: string, payload: Partial<Omit<UpdateGrowBedPayload, "tipo">>): Promise<GrowBed> {
