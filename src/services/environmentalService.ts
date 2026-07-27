@@ -192,6 +192,18 @@ export async function createEnvironmentalLog(
   );
 }
 
+export async function deleteEnvironmentalLog(id: string): Promise<void> {
+  return withMockFallback(
+    async () => {
+      await apiRequest<void>(`/cultivation/environmental-logs/${id}`, { method: "DELETE" });
+    },
+    () => {
+      const idx = environmentalLogs.findIndex((l) => l.id === id);
+      if (idx !== -1) environmentalLogs.splice(idx, 1);
+    },
+  );
+}
+
 export async function calculateVPDPreview(payload: VPDPreviewPayload): Promise<VPDPreview> {
   return withMockFallback(
     async () => {

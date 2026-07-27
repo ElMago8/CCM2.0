@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,6 +17,7 @@ import { getGrowRooms } from "@/services/growRoomService";
 import {
   calculateVPDPreview,
   createEnvironmentalLog,
+  deleteEnvironmentalLog,
   getEnvironmentalLogs,
   type EnvironmentalLogFilters,
   type VPDPreview,
@@ -69,6 +70,7 @@ function EnvironmentalPage() {
   });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [deleting, setDeleting] = useState<string | null>(null);
 
   useEffect(() => {
     void Promise.all([getGrowRooms(), getGrowBeds()]).then(([nextRooms, nextBeds]) => {
@@ -142,6 +144,18 @@ function EnvironmentalPage() {
       setMessage(error instanceof Error ? error.message : "No se pudo guardar el registro.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleDeleteLog(id: string) {
+    setDeleting(id);
+    try {
+      await deleteEnvironmentalLog(id);
+      setLogs((current) => current.filter((l) => l.id !== id));
+    } catch {
+      // silencioso — el registro permanece si falla
+    } finally {
+      setDeleting(null);
     }
   }
 
@@ -310,6 +324,7 @@ function EnvironmentalPage() {
                     <SortHead label="HR"      sortKey="relativeHumidity" col={sCol} dir={sDir} onSort={sort} />
                     <SortHead label="Hoja"    sortKey="leafTempC"        col={sCol} dir={sDir} onSort={sort} />
                     <SortHead label="CO2"     sortKey="co2ppm"           col={sCol} dir={sDir} onSort={sort} />
+                    <TableHead className="w-10" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -330,6 +345,17 @@ function EnvironmentalPage() {
                         ) : null}
                       </TableCell>
                       <TableCell className="font-mono text-xs">{log.co2ppm ?? "-"} ppm</TableCell>
+                      <TableCell>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                          disabled={deleting === log.id}
+                          onClick={() => void handleDeleteLog(log.id)}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </Button>
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
