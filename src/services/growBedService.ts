@@ -147,13 +147,17 @@ export async function createGrowBed(payload: CreateGrowBedPayload): Promise<Grow
   validateMaxPlants(payload.maxPlants, currentPlants);
 
   return withMockFallback(
-    async () =>
-      mapApiGrowBed(
+    async () => {
+      const bed = mapApiGrowBed(
         await apiRequest<ApiGrowBed>("/cultivation/beds", {
           method: "POST",
           body: JSON.stringify(toApiGrowBedPayload(payload)),
         }),
-      ),
+      );
+      // Sincroniza el mock para que otros servicios con fallback puedan encontrar la camilla
+      if (!growBeds.find((b) => b.id === bed.id)) growBeds.push(bed);
+      return bed;
+    },
     () => {
       const newBed: GrowBed = {
         ...payload,
