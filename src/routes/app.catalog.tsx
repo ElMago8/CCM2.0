@@ -416,7 +416,7 @@ function TabProductos({
     }
   }
 
-  const colSpan = (mostrarSelectorTipo ? 7 : 6) + (mostrarCantidad ? 1 : 0);
+  const colSpan = (mostrarSelectorTipo ? 6 : 5) + (mostrarCantidad ? 1 : 0);
 
   return (
     <div className="space-y-4">
@@ -442,10 +442,6 @@ function TabProductos({
                   <span>{TIPO_LABEL[viewTarget.tipoProducto]}</span>
                 </div>
               )}
-              <div className="flex justify-between border-b pb-2">
-                <span className="text-muted-foreground">Unidad</span>
-                <span className="capitalize">{viewTarget.unidadMedida}</span>
-              </div>
               {mostrarCantidad && (
                 <div className="flex justify-between border-b pb-2">
                   <span className="text-muted-foreground">Cantidad</span>
@@ -556,7 +552,6 @@ function TabProductos({
               <TableHead>Código</TableHead>
               <TableHead>Nombre</TableHead>
               {mostrarSelectorTipo && <TableHead>Tipo</TableHead>}
-              <TableHead>Unidad</TableHead>
               {mostrarCantidad && <TableHead>Cantidad</TableHead>}
               <TableHead>Categoría</TableHead>
               <TableHead>Estado</TableHead>
@@ -576,7 +571,6 @@ function TabProductos({
                   <TableCell className="font-mono text-xs text-muted-foreground">{p.codigoProducto}</TableCell>
                   <TableCell className="font-medium">{p.nombre}</TableCell>
                   {mostrarSelectorTipo && <TableCell>{TIPO_LABEL[p.tipoProducto]}</TableCell>}
-                  <TableCell className="capitalize">{p.unidadMedida}</TableCell>
                   {mostrarCantidad && <TableCell>{p.cantidad ?? "—"}</TableCell>}
                   <TableCell>{p.categoria?.nombre ?? "—"}</TableCell>
                   <TableCell>
@@ -685,21 +679,6 @@ function TabProductos({
                   </Select>
                 </div>
               )}
-              <div className="space-y-1">
-                <Label>Unidad de medida</Label>
-                <Select
-                  value={form.unidadMedida}
-                  onValueChange={(v) => setForm((f) => ({ ...f, unidadMedida: v as UnidadMedida }))}
-                >
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="gramos">Gramos</SelectItem>
-                    <SelectItem value="mililitros">Mililitros</SelectItem>
-                    <SelectItem value="litros">Litros</SelectItem>
-                    <SelectItem value="unidades">Unidades</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
               {mostrarCantidad && (
                 <div className="space-y-1">
                   <Label>Cantidad</Label>
